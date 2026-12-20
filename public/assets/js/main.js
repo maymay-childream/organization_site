@@ -3,6 +3,15 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- ヘッダーの高さを --header-h に入れる（ページ上部の背景をヘッダーの裏までのばすのに使う） ---------- */
+  var siteHeader = document.querySelector('.cd-header');
+  if (siteHeader) {
+    var setHeaderH = function () { root.style.setProperty('--header-h', siteHeader.offsetHeight + 'px'); };
+    setHeaderH();
+    if ('ResizeObserver' in window) new ResizeObserver(setHeaderH).observe(siteHeader);
+    else window.addEventListener('resize', setHeaderH);
+  }
+
   /* ---------- Scroll reveal (.cd-reveal → .is-in) ---------- */
   root.classList.add('cd-js');
   var reveals = document.querySelectorAll('.cd-reveal');
