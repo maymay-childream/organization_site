@@ -394,7 +394,16 @@ a.cd-card:hover,.cd-card--hover:hover{transform:translateY(-4px);box-shadow:var(
 .pg-side a[aria-current]{color:var(--pink-ink);font-weight:700}
 .pg-side li:has(a[aria-current]){background:var(--pink-50)}
 .pg-blog{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.pg-sns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:56px;font-weight:700}
+.pg-sns{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;margin-top:56px;font-weight:700}
+.pg-sns__links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.pg-sns__icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none}
+.pg-sns__icon svg{width:16px;height:16px}
+.pg-sns__btn--ig{color:var(--instagram-ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--instagram-ink) 30%,#fff)}
+.pg-sns__btn--ig .cd-btn__arrow{background:var(--instagram-50)}
+.pg-sns__btn--ig:hover{background:var(--instagram-50);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--instagram-ink) 30%,#fff),var(--shadow-hover)}
+.pg-sns__btn--fb{color:var(--facebook-ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--facebook-ink) 30%,#fff)}
+.pg-sns__btn--fb .cd-btn__arrow{background:var(--facebook-50)}
+.pg-sns__btn--fb:hover{background:var(--facebook-50);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--facebook-ink) 30%,#fff),var(--shadow-hover)}
 .pg-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
 .pg-prevnext a{background:var(--cream);border-radius:var(--radius-md);padding:14px 18px;text-decoration:none;font-size:.9rem;font-weight:700}
 .pg-prevnext small{display:block;font:600 .75rem/1.4 var(--font-en);color:var(--pink-ink)}
@@ -656,7 +665,6 @@ body.is-locked{overflow:hidden}
   .cd-footer__links{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .cd-article{padding:28px 22px;border-radius:var(--radius-lg)}
   .pg-prevnext{grid-template-columns:1fr}
-  .pg-sns{flex-wrap:wrap}
   .pg-jobs{grid-template-columns:1fr}
   .pg-area{flex-direction:column;align-items:flex-start;gap:6px}
   .pg-split__img{border-radius:28px 28px 28px 100px}
