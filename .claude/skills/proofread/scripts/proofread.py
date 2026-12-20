@@ -10,8 +10,7 @@
 
 対象: ブログの下書き（.md）、記事・ページ（.html）、blog/posts.json の title・excerpt。
 HTML は本文・見出しと、description・alt などの文章だけを直す（リンク先・クラス名・script・style は触らない）。
-フォルダを渡すと中の .html .md posts.json を調べる。ただし公開済みの過去記事（blog/<日付>/）と posts.json は、
-書き換えたくないので既定では対象外（--include-posts で含める）。ファイルを直接渡せば、その記事も調べる。
+フォルダを渡すと中の .html .md posts.json をすべて調べる。
 
 ルールの一覧と理由は references/rules.md。ルールを足す・変えるときはこのファイルの RULES と合わせて直す。
 標準ライブラリだけで動く。
@@ -247,29 +246,18 @@ def proc_text(src, rec, flag):
     return process(src, 1, rec, flag)
 
 
-PAST_POST = re.compile(r'(?:^|[/\\])blog[/\\](?:\d{8}-\d{2}[/\\]index\.html|posts\.json)$')
-
-
-def collect(paths, include_posts=False):
-    """対象のファイル一覧。フォルダを渡したとき、公開済みの過去記事（blog/<日付>/）と posts.json は、
-    書き換えたくないので既定では除く（--include-posts で含める）。ファイルを直接渡したときは、そのまま対象にする。"""
-    files, skipped = [], 0
+def collect(paths):
+    files = []
     for p in paths:
         if os.path.isdir(p):
             for root, dirs, fs in os.walk(p):
                 dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'images', 'uploads')]
-                for f in sorted(fs):
-                    if f.endswith(('.html', '.md')) or f == 'posts.json':
-                        q = os.path.join(root, f)
-                        if not include_posts and PAST_POST.search(q.replace(os.sep, '/')):
-                            skipped += 1
-                        else:
-                            files.append(q)
+                files += [os.path.join(root, f) for f in sorted(fs) if f.endswith(('.html', '.md')) or f == 'posts.json']
         elif os.path.isfile(p):
             files.append(p)
         else:
             sys.exit(f'エラー: {p} が見つかりません')
-    return sorted(files), skipped
+    return sorted(files)
 
 
 def main():
@@ -277,11 +265,8 @@ def main():
     ap.add_argument('cmd', choices=['check', 'fix'])
     ap.add_argument('paths', nargs='+')
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--include-posts', action='store_true', help='フォルダ指定のとき、公開済みの過去記事と posts.json も対象にする')
     a = ap.parse_args()
-    files, skipped = collect(a.paths, a.include_posts)
-    if skipped:
-        print(f'（公開済みの過去記事 {skipped} 件は対象外です。含めるときは --include-posts）')
+    files = collect(a.paths)
     if not files:
         sys.exit('エラー: 対象のファイル（.html .md posts.json）がありません')
     total, counts, flags_n = 0, {}, 0
