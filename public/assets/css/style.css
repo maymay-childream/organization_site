@@ -363,6 +363,10 @@ body:has(.cd-pagehead) .cd-header{margin-bottom:calc(var(--header-h) * -1)}
 .cd-crumbs span[aria-hidden]{margin:0 6px;color:var(--pink)}
 
 /* ---------- Sub page layouts ---------- */
+.pg-services{display:grid;gap:16px;max-width:820px;margin:0 auto}
+.pg-services .cd-card__body{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px}
+.pg-services__arrow{flex:none;color:var(--pink-ink);font-size:1.2rem;transition:transform .3s ease}
+a.cd-card:hover .pg-services__arrow{transform:translateX(4px)}
 .tp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .tp-3 .cd-card__body{text-align:center;padding-top:34px}
 .tp-note{text-align:center;margin:24px 0 0;color:var(--ink-soft);font-size:.9rem}
