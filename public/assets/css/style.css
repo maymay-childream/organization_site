@@ -111,9 +111,8 @@ h1,h2,h3,h4,h5{font-family:var(--font-round);letter-spacing:.06em}
 .cd-btn svg{width:18px;height:18px;flex:none}
 
 /* ---------- 外部リンク・PDF の印（文字の横に小さなアイコン。アイコンだけのリンクとカードは対象外） ---------- */
-a:is([href^="http"],[href$=".pdf"]):not(.cd-btn,.cd-post,.cd-header__icon,.cd-header__sns a,.cd-postlist a)::after,
-.cd-post:is([href^="http"],[href$=".pdf"]) .cd-post__title::after,
-.cd-postlist a:is([href^="http"],[href$=".pdf"]) span:last-child::after{
+a:is([href^="http"],[href$=".pdf"]):not(.cd-btn,.cd-post,.cd-header__icon,.cd-header__sns a)::after,
+.cd-post:is([href^="http"],[href$=".pdf"]) .cd-post__title::after{
   content:"";content:""/"（外部リンク）";display:inline-block;flex:none;width:.85em;height:.85em;margin-left:.3em;vertical-align:-.05em;
   background:currentColor;-webkit-mask:var(--icon-external) center/contain no-repeat;mask:var(--icon-external) center/contain no-repeat}
 .cd-btn:is([href^="http"],[href$=".pdf"]) .cd-btn__arrow{font-size:0}
@@ -221,12 +220,6 @@ a.cd-card:hover,.cd-card--hover:hover{transform:translateY(-4px);box-shadow:var(
 .cd-post__title{margin:0;font-size:1.05rem;line-height:1.6;color:var(--ink);transition:color .3s ease}
 .cd-post:hover .cd-post__title{color:var(--pink-ink)}
 .cd-post__excerpt{margin:8px 0 0;font-size:.88rem;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cd-postlist{list-style:none;margin:0;padding:8px 0;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
-.cd-postlist li+li{border-top:1px dashed var(--pink-light)}
-.cd-postlist a{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:16px 26px;text-decoration:none;font-size:.92rem;transition:background-color .3s ease}
-.cd-postlist a:hover{background:var(--pink-50)}
-.cd-postlist time{color:var(--ink-soft);font-family:var(--font-en);font-weight:600}
-.cd-postlist a:hover span:last-child{color:var(--pink-ink)}
 
 /* ---------- Article ---------- */
 .cd-article{max-width:760px;margin:0 auto;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);padding:48px}
@@ -555,8 +548,19 @@ body.is-locked{overflow:hidden}
 .tp-prog:hover em i{transform:translateX(4px)}
 .tp-scroll{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .tp-hint{display:none}
-.tp-news{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
-.tp-news__cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tp-news__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+/* スマホ・タブレット：文字中心の一覧にして、タイトルの右に小さなサムネイルを置く */
+@media (max-width:900px){
+  .tp-news__cards{grid-template-columns:1fr;gap:0;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:6px 0}
+  .tp-news__cards .cd-post{display:grid;grid-template-columns:1fr 84px;grid-template-areas:"body media";align-items:center;gap:14px;padding:14px 18px;border-radius:0;background:none;box-shadow:none}
+  .tp-news__cards .cd-post+.cd-post{border-top:1px dashed var(--pink-light)}
+  .tp-news__cards .cd-post:hover{transform:none;background:var(--pink-50)}
+  .tp-news__cards .cd-post__media{grid-area:media;aspect-ratio:1;border-radius:var(--radius-md)}
+  .tp-news__cards .cd-post__body{grid-area:body;padding:0}
+  .tp-news__cards .cd-post__meta{margin-bottom:4px}
+  .tp-news__cards .cd-post__title{font-size:.95rem}
+  .tp-news__cards .cd-post__excerpt{display:none}
+}
 .tp-survey{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
 .tp-survey h3{font-size:1.5rem;line-height:1.6;margin:0 0 12px}
 .tp-survey p{color:var(--ink-soft);margin:0 0 24px}
@@ -581,7 +585,7 @@ body.is-locked{overflow:hidden}
 
 /* ---------- Tablet ---------- */
 @media (max-width:900px){
-  .tp-hero__grid,.tp-about,.tp-news,.tp-survey,.tp-recruit,.tp-access{grid-template-columns:1fr}
+  .tp-hero__grid,.tp-about,.tp-survey,.tp-recruit,.tp-access{grid-template-columns:1fr}
   .tp-hero__grid{padding:0 20px;gap:28px}
   .tp-hero__visual{order:-1;height:340px;margin:0 10px}
   .tp-hero__photo{inset:0;border-radius:140px 32px 140px 32px}
@@ -589,6 +593,20 @@ body.is-locked{overflow:hidden}
   .tp-recruit__body{padding:28px 0 0}
   .tp-recruit__img{border-radius:28px 28px 100px 28px;height:300px}
   .tp-about__img img{height:280px}
+  /* 名・命・明のカードとご利用までの流れは、スマホと同じ表示（横長のカード・縦に並ぶ流れ） */
+  /* 3つのMay: horizontal cards */
+  .tp-three{grid-template-columns:1fr!important;gap:16px!important}
+  .tp-three .cd-card__body{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;text-align:left;padding:18px 20px}
+  .tp-three .cd-card__kanji{grid-row:span 2;width:64px;height:64px;font-size:1.8rem;margin:0}
+  .tp-three .cd-card h3{margin:0;font-size:1rem}
+  .tp-three .cd-card p{font-size:.85rem;line-height:1.75}
+  /* flow: vertical */
+  .cd-flow{flex-direction:column;align-items:stretch;gap:0;position:relative}
+  .cd-flow::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:3px dotted var(--pink-light)}
+  .cd-flow__arrow{display:none}
+  .cd-flow__item{position:relative;flex-direction:row;justify-content:flex-start;gap:14px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;padding:6px 0;text-align:left;font-size:.95rem}
+  .cd-flow__item b{flex:none;display:grid;place-items:center;width:56px;height:56px;margin:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-card);font-size:.62rem;line-height:1.1}
+  .cd-flow__item br{display:none}
 }
 
 /* ---------- Phone ---------- */
@@ -616,12 +634,6 @@ body.is-locked{overflow:hidden}
   .tp-about__img img{height:220px}
   .tp-about h3{font-size:1.2rem}
   .tp-about p{font-size:.92rem}
-  /* 3つのMay: horizontal cards */
-  .tp-three{grid-template-columns:1fr!important;gap:16px!important}
-  .tp-three .cd-card__body{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;text-align:left;padding:18px 20px}
-  .tp-three .cd-card__kanji{grid-row:span 2;width:64px;height:64px;font-size:1.8rem;margin:0}
-  .tp-three .cd-card h3{margin:0;font-size:1rem}
-  .tp-three .cd-card p{font-size:.85rem;line-height:1.75}
   /* support: swipe */
   .tp-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 20px;scrollbar-width:none}
   .tp-scroll::-webkit-scrollbar{display:none}
@@ -636,20 +648,6 @@ body.is-locked{overflow:hidden}
   .tp-prog small{flex-basis:100%}
   .tp-prog em{margin:0 0 0 auto}
   .tp-prog strong{font-size:1rem}
-  /* flow: vertical */
-  .cd-flow{flex-direction:column;align-items:stretch;gap:0;position:relative}
-  .cd-flow::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:3px dotted var(--pink-light)}
-  .cd-flow__arrow{display:none}
-  .cd-flow__item{position:relative;flex-direction:row;justify-content:flex-start;gap:14px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;padding:6px 0;text-align:left;font-size:.95rem}
-  .cd-flow__item b{flex:none;display:grid;place-items:center;width:56px;height:56px;margin:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-card);font-size:.62rem;line-height:1.1}
-  .cd-flow__item br{display:none}
-  /* news: rows */
-  .tp-news__cards{grid-template-columns:1fr;gap:14px}
-  .tp-news__cards .cd-post{display:grid;grid-template-columns:110px 1fr;align-items:center;border-radius:var(--radius-md)}
-  .tp-news__cards .cd-post__media{aspect-ratio:auto;height:100%;min-height:96px}
-  .tp-news__cards .cd-post__body{padding:12px 14px}
-  .tp-news__cards .cd-post__excerpt{display:none}
-  .tp-news .cd-postlist{display:none}
   .tp-survey{gap:24px}
   .tp-survey h3{font-size:1.25rem}
   .cd-survey__head{padding:16px 18px}

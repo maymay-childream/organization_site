@@ -107,19 +107,11 @@
     });
   });
 
-  // トップ：最新 n 件をカードで / タイトル一覧で
+  // トップ：最新 n 件（PC はカード、スマホ・タブレットは文字中心の一覧。見た目は CSS で切り替える）
   document.querySelectorAll('[data-blog-cards]').forEach(function (box) {
-    var n = parseInt(box.getAttribute('data-blog-count'), 10) || 2;
+    var n = parseInt(box.getAttribute('data-blog-count'), 10) || 3;
     loadPosts(box.getAttribute('data-blog-cards')).then(function (posts) {
       box.innerHTML = posts.slice(0, n).map(function (p) { return postCard(p, 'h3'); }).join('');
-    }).catch(function () {});
-  });
-  document.querySelectorAll('[data-blog-titles]').forEach(function (ul) {
-    var n = parseInt(ul.getAttribute('data-blog-count'), 10) || 5;
-    loadPosts(ul.getAttribute('data-blog-titles')).then(function (posts) {
-      ul.innerHTML = posts.slice(0, n).map(function (p) {
-        return '<li><a href="' + esc(p.url) + '"><time datetime="' + esc(p.date) + '">' + fmtDate(p.date) + '</time><span>' + esc(p.title) + '</span></a></li>';
-      }).join('');
     }).catch(function () {});
   });
 
