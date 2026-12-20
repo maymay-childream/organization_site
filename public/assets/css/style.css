@@ -708,6 +708,11 @@ body.is-locked{overflow:hidden}
 .pg-gallery--single{grid-template-columns:1fr}
 .pg-gallery figure{margin:0;border-radius:var(--radius-md);overflow:hidden;background:var(--pink-50)}
 .pg-gallery img{width:100%;height:auto}
+.pg-doc{display:grid;gap:18px;max-width:960px;margin:0 auto 8px}
+.pg-doc__note{margin:0;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+.pg-doc figure{margin:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-card);overflow:hidden}
+.pg-doc a{display:block;cursor:zoom-in}
+.pg-doc img{display:block;width:100%;height:auto}
 .pg-video{aspect-ratio:16/9;margin:0 0 20px;border-radius:var(--radius-md);overflow:hidden;background:var(--pink-50)}
 .pg-video iframe{display:block;width:100%;height:100%;border:0}
 @media (max-width:640px){.pg-gallery{gap:6px}.pg-prevnext__next{grid-column:auto}}
