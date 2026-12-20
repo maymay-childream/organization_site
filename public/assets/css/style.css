@@ -580,6 +580,20 @@ body.is-locked{overflow:hidden}
   .tp-recruit__body{padding:28px 0 0}
   .tp-recruit__img{border-radius:28px 28px 100px 28px;height:300px}
   .tp-about__img img{height:280px}
+  /* 名・命・明のカードとご利用までの流れは、スマホと同じ表示（横長のカード・縦に並ぶ流れ） */
+  /* 3つのMay: horizontal cards */
+  .tp-three{grid-template-columns:1fr!important;gap:16px!important}
+  .tp-three .cd-card__body{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;text-align:left;padding:18px 20px}
+  .tp-three .cd-card__kanji{grid-row:span 2;width:64px;height:64px;font-size:1.8rem;margin:0}
+  .tp-three .cd-card h3{margin:0;font-size:1rem}
+  .tp-three .cd-card p{font-size:.85rem;line-height:1.75}
+  /* flow: vertical */
+  .cd-flow{flex-direction:column;align-items:stretch;gap:0;position:relative}
+  .cd-flow::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:3px dotted var(--pink-light)}
+  .cd-flow__arrow{display:none}
+  .cd-flow__item{position:relative;flex-direction:row;justify-content:flex-start;gap:14px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;padding:6px 0;text-align:left;font-size:.95rem}
+  .cd-flow__item b{flex:none;display:grid;place-items:center;width:56px;height:56px;margin:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-card);font-size:.62rem;line-height:1.1}
+  .cd-flow__item br{display:none}
 }
 
 /* ---------- Phone ---------- */
@@ -607,12 +621,6 @@ body.is-locked{overflow:hidden}
   .tp-about__img img{height:220px}
   .tp-about h3{font-size:1.2rem}
   .tp-about p{font-size:.92rem}
-  /* 3つのMay: horizontal cards */
-  .tp-three{grid-template-columns:1fr!important;gap:16px!important}
-  .tp-three .cd-card__body{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;text-align:left;padding:18px 20px}
-  .tp-three .cd-card__kanji{grid-row:span 2;width:64px;height:64px;font-size:1.8rem;margin:0}
-  .tp-three .cd-card h3{margin:0;font-size:1rem}
-  .tp-three .cd-card p{font-size:.85rem;line-height:1.75}
   /* support: swipe */
   .tp-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 20px;scrollbar-width:none}
   .tp-scroll::-webkit-scrollbar{display:none}
@@ -627,13 +635,6 @@ body.is-locked{overflow:hidden}
   .tp-prog small{flex-basis:100%}
   .tp-prog em{margin:0 0 0 auto}
   .tp-prog strong{font-size:1rem}
-  /* flow: vertical */
-  .cd-flow{flex-direction:column;align-items:stretch;gap:0;position:relative}
-  .cd-flow::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:3px dotted var(--pink-light)}
-  .cd-flow__arrow{display:none}
-  .cd-flow__item{position:relative;flex-direction:row;justify-content:flex-start;gap:14px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;padding:6px 0;text-align:left;font-size:.95rem}
-  .cd-flow__item b{flex:none;display:grid;place-items:center;width:56px;height:56px;margin:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-card);font-size:.62rem;line-height:1.1}
-  .cd-flow__item br{display:none}
   .tp-survey{gap:24px}
   .tp-survey h3{font-size:1.25rem}
   .cd-survey__head{padding:16px 18px}
