@@ -425,8 +425,10 @@ body:has(.cd-pagehead) .cd-header{margin-bottom:calc(var(--header-h) * -1)}
 .pg-office__body p{margin:0 0 4px;font-size:.92rem}
 .pg-office__body .cd-btn{margin-top:14px}
 .pg-office__body .pg-tags{margin:0 0 8px}
-.pg-contact{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:start}
+.pg-contact{display:grid;gap:24px;max-width:820px;margin:0 auto}
 .pg-contact .pg-form{padding:36px}
+.pg-contact .pg-telcard{margin-bottom:0}
+.cd-hint{display:block;margin-top:6px;font-size:.8rem;line-height:1.6;color:var(--ink-soft)}
 .pg-telcard{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:28px;margin-bottom:20px}
 .pg-telcard h3{margin:0 0 10px;font-size:1.15rem}
 .pg-telcard p{margin:6px 0 0;color:var(--ink-soft);font-size:.88rem}
