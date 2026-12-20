@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: keeps-legal-terms-and-lookalikes
+expected_outcome: |
+  制度・法令の正式名称や、別の意味の言葉（障害物競走、一致、山頂、出来事）を誤って直さない。
+  直すべき表記が無いので、下書きは変わらないか、変わっても上記の言葉は元のまま。

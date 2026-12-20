@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: fixes-draft-notation
+expected_outcome: |
+  下書きの表記ゆれを法人のルールどおりに直し、直した内容を職員向けのやさしい言葉で報告する。
+  文章の言い回し・絵文字・「！」は変えない。理念文の「障害」、URL、画像の場所は変えない。
