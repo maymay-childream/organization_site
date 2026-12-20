@@ -349,7 +349,11 @@ a.cd-card:hover,.cd-card--hover:hover{transform:translateY(-4px);box-shadow:var(
 .cd-pagetop:hover{transform:translateY(-4px)}
 
 /* ---------- Page header (sub pages) ---------- */
-.cd-pagehead{position:relative;overflow:hidden;background:var(--pink-50);padding:56px 0 64px}
+/* ページ上部の背景（ピンク・丸いオブジェクト）をヘッダーの裏までのばす：ヘッダーの高さぶんだけ上に重ねる。高さは main.js が --header-h に入れる */
+:root{--header-h:76px}
+@media (max-width:900px){:root{--header-h:66px}}
+body:has(.cd-pagehead) .cd-header{margin-bottom:calc(var(--header-h) * -1)}
+.cd-pagehead{position:relative;overflow:hidden;background:var(--pink-50);padding:calc(var(--header-h) + 56px) 0 64px}
 .cd-pagehead--green{background:var(--green-50)}
 .cd-pagehead + .cd-wave{color:var(--pink-50)}
 .cd-pagehead--green + .cd-wave{color:var(--green-50)}
@@ -357,7 +361,7 @@ a.cd-card:hover,.cd-card--hover:hover{transform:translateY(-4px);box-shadow:var(
 .cd-pagehead__title{margin:0;font-size:2.2rem;line-height:1.5}
 .cd-pagehead__lead{margin:10px 0 0;color:var(--ink-soft)}
 .cd-pagehead__dot{position:absolute;border-radius:50%}
-.cd-pagehead__dot--a{width:220px;height:220px;right:6%;top:-70px;background:var(--surface);opacity:.7}
+.cd-pagehead__dot--a{width:220px;height:220px;right:6%;top:calc(var(--header-h) - 70px);background:var(--surface);opacity:.7}
 .cd-pagehead__dot--b{width:60px;height:60px;right:22%;bottom:20px;background:var(--pink-light);animation-delay:-3s}
 .cd-pagehead--green .cd-pagehead__dot--b{background:#c6e8e0}
 .cd-crumbs{font-size:.8rem;color:var(--ink-soft)}
@@ -662,7 +666,7 @@ body.is-locked{overflow:hidden}
   .pg-split__img{border-radius:28px 28px 28px 100px}
   .pg-split__img img{height:220px}
   .pg-h3{font-size:1.2rem}
-  .cd-pagehead{padding:36px 0 44px}
+  .cd-pagehead{padding:calc(var(--header-h) + 36px) 0 44px}
   .cd-pagehead__dot--a{width:140px;height:140px;right:-30px}
   .pg-telcard .cd-cta__tel{font-size:1.6rem}
   .cd-table th{width:auto}
