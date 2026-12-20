@@ -75,7 +75,11 @@ def _paren(m):
     before = s[m.start() - 1] if m.start() else ''
     after = s[m.end()] if m.end() < len(s) else ''
     has_jp = lambda t: bool(re.search(f'[{JP}]', t))
-    if inner.strip() and re.search(r'[A-Za-z0-9ぁ-ゖァ-ヺ一-鿿]', inner) and (has_jp(inner) or has_jp(before) or has_jp(after)):
+    if has_jp(inner):
+        ok = True
+    else:                      # 中身が英数字・記号だけのとき：数字だけ（(06) など）なら全角。(^o^) (TT) のような顔文字は触らない
+        ok = inner.isdigit() and (has_jp(before) or has_jp(after))
+    if ok and inner.strip():
         return '（' + inner + '）'
     return m.group(0)
 
@@ -100,8 +104,9 @@ RULES = [
     ('maymay', '事業所名は「MayMay」', re.compile(r'May[ 　]+May'), 'MayMay'),
     ('hira', '補助動詞などはひらがな', re.compile(r'下さ(?=[いりるっら])'), 'くださ'),
     ('hira', '補助動詞などはひらがな', re.compile(r'(?<![山頂])頂(?=[きけくいかこ])'), 'いただ'),
+    ('hira', '補助動詞などはひらがな', re.compile(r'戴(?=[きけくいかこ])'), 'いただ'),
     ('hira', '補助動詞などはひらがな', re.compile(r'(?<![一合極筆])致(?=し(?:ま|て|た))'), 'いた'),
-    ('hira', '補助動詞などはひらがな', re.compile(r'出来(?=(?:る|ま[すし]|ない|なく|た|て|ず|れば|そう))'), 'でき'),
+    ('hira', '補助動詞などはひらがな', re.compile(r'出来(?=(?:る|ま[すし]|な[いくか]|た|て|ず|れば|そう))'), 'でき'),
     ('hira', '補助動詞などはひらがな', re.compile(r'問(?:い)?合(?:わ)?せ'), '問い合わせ'),
     ('hira', '補助動詞などはひらがな', re.compile(r'宜しく'), 'よろしく'),
     ('hira', '柔らかい言葉はひらがな', re.compile(r'是非(?![をのはが])'), 'ぜひ'),
@@ -112,6 +117,10 @@ RULES = [
     ('hira', '柔らかい言葉はひらがな', re.compile(r'沢山'), 'たくさん'),
     ('hira', '柔らかい言葉はひらがな', re.compile(r'有難う'), 'ありがとう'),
     ('hira', '柔らかい言葉はひらがな', re.compile(r'様々'), 'さまざま'),
+    ('hira', '柔らかい言葉はひらがな', re.compile(r'可愛'), 'かわい'),
+    ('hira', '柔らかい言葉はひらがな', re.compile(r'美味(?=し)'), 'おい'),
+    ('hira', '柔らかい言葉はひらがな', re.compile(r'色んな'), 'いろんな'),
+    ('hira', '柔らかい言葉はひらがな', re.compile(r'お子様'), 'お子さま'),
     ('fwspace', '全角スペースは半角スペース', re.compile('　'), ' '),
     ('space', '英字と日本語の間に空白を置かない', re.compile(rf'(?<=[A-Za-z])[ ]+(?=[{JP}])|(?<=[{JP}])[ ]+(?=[A-Za-z])'), ''),
 ]

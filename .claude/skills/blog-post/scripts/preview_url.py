@@ -53,7 +53,15 @@ def parse(body):
 def fetch(pr):
     out = gh('api', f'repos/{{owner}}/{{repo}}/issues/{pr}/comments', '--paginate',
              '-q', f'[.[]|select(.body|startswith("{MARK}"))]|last|.body // empty')
-    head = gh('pr', 'view', str(pr), '--json', 'headRefOid', '-q', '.headRefOid').strip()
+    info = gh('pr', 'view', str(pr), '--json', 'headRefOid,headRefName', '-q', '.headRefOid + " " + .headRefName').split()
+    head = info[0]
+    # プッシュ直後は GitHub が古い先頭コミットを返すことがあるので、いま作業中のブランチなら手元の HEAD を使う
+    try:
+        branch = subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        if len(info) > 1 and branch == info[1]:
+            head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip() or head
+    except OSError:
+        pass
     return out.strip(), head
 
 
