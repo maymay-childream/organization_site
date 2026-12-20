@@ -28,7 +28,7 @@ src/index.js            Worker（Basic 認証 → 静的アセットを返す �
 src/partials/           共通部分の HTML（header.html＝ヘッダーとスマホメニュー、footer.html＝フッター・TOP ボタン）
 wrangler.jsonc          Cloudflare Workers の設定
 .claude/skills/design-system/  デザインシステムの Skill（色・文字・余白・角丸・影・動き・アイコンの指針）
-.claude/skills/blog-post/       ブログ記事の投稿・修正・削除の Skill（scripts/new_post.py で追加・削除）
+.claude/skills/blog-post/       ブログ記事の投稿・修正・削除の Skill（scripts/new_post.py で追加・削除、scripts/preview_url.py で確認用ページの URL を作る）
 ```
 
 ## コマンド
