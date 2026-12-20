@@ -467,9 +467,9 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .m-menu__sns{gap:10px;padding:0 4px}
 .m-menu__sns a{flex:1;display:flex;justify-content:center;gap:8px;padding:12px;border-radius:var(--radius-pill);font:700 .95rem/1.4 var(--font-en)}
 
-/* ---------- Header: mobile（電話番号の代わりに電話・メール・SNS のアイコン） ---------- */
+/* ---------- Header: スマホ・タブレット（900px 以下）。電話番号の代わりに電話・SNS のアイコン ---------- */
 .cd-header__quick{display:none}
-@media (max-width:640px){
+@media (max-width:900px){
   .cd-header{padding:10px 10px 0}
   .cd-header__inner{padding:6px 6px 6px 14px;gap:6px}
   .cd-header__logo img{height:34px}
