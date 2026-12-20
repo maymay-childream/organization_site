@@ -5,6 +5,8 @@
   python3 .claude/skills/blog-post/scripts/new_post.py add 下書き.md [--dry-run]
   python3 .claude/skills/blog-post/scripts/new_post.py remove 20261215-01 [--dry-run]
   python3 .claude/skills/blog-post/scripts/new_post.py relink [--dry-run]
+  python3 .claude/skills/blog-post/scripts/new_post.py preview 写真1.HEIC 写真2.jpg ...
+    （写真の説明文を作るために、向きを直した縮小版の JPEG を /tmp に作って、その場所を表示する。ファイルは変更しない）
 
 下書き（Markdown 風のテキスト）:
   ---
@@ -29,7 +31,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..',
 BLOG = os.path.join(REPO, 'public', 'blog')
 IMAGES = os.path.join(REPO, 'public', 'images', 'blog')
 INDEX = os.path.join(BLOG, 'posts.json')
-SITE = '児童発達支援・放課後等デイサービス MayMay'
+SITE = '児童発達支援・放課後等デイサービスMayMay'
 JST = timezone(timedelta(hours=9))
 MAX_W, THUMB_W, QUALITY = 1200, 600, 78
 SLUG_RE = re.compile(r'^\d{8}-\d{2}$')
@@ -332,11 +334,29 @@ def cmd_relink(a):
     print(('[確認のみ]\n' if a.dry_run else '') + ('\n'.join(log) or '前後の記事のリンクはすべて posts.json と一致しています'))
 
 
+def cmd_preview(a):
+    """写真を見て説明文（ALT）を書くための、向き補正済みの縮小 JPEG を /tmp に作る。HEIC もここで見られる形になる。"""
+    out = os.path.join(tempfile.gettempdir(), 'maymay-blog', 'preview')
+    os.makedirs(out, exist_ok=True)
+    for i, src in enumerate(a.photos, 1):
+        if not os.path.isfile(src):
+            print(f'{src}\t見つかりません'); continue
+        im = open_image(src)
+        if im.mode == 'RGBA':
+            im = im.convert('RGB')
+        if max(im.size) > 1024:
+            r = 1024 / max(im.size); im = im.resize((round(im.width * r), round(im.height * r)))
+        dst = os.path.join(out, f'{i:02d}-{re.sub(r"[^A-Za-z0-9._-]+", "_", os.path.splitext(os.path.basename(src))[0])}.jpg')
+        im.save(dst, 'JPEG', quality=80)
+        print(f'{src}\t{dst}')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description='MayMay ブログの記事を追加・削除する')
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('add', help='下書きから記事を追加'); p.add_argument('draft'); p.add_argument('--dry-run', action='store_true')
     p = sub.add_parser('remove', help='記事を削除'); p.add_argument('slug'); p.add_argument('--dry-run', action='store_true')
     p = sub.add_parser('relink', help='全記事の前後リンクを posts.json に合わせる'); p.add_argument('--dry-run', action='store_true')
+    p = sub.add_parser('preview', help='写真の説明文を作るために、見やすい縮小版を /tmp に作る'); p.add_argument('photos', nargs='+')
     a = ap.parse_args()
-    {'add': cmd_add, 'remove': cmd_remove, 'relink': cmd_relink}[a.cmd](a)
+    {'add': cmd_add, 'remove': cmd_remove, 'relink': cmd_relink, 'preview': cmd_preview}[a.cmd](a)
