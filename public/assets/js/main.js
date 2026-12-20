@@ -3,6 +3,15 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- ヘッダーの高さを --header-h に入れる（ページ上部の背景をヘッダーの裏までのばすのに使う） ---------- */
+  var siteHeader = document.querySelector('.cd-header');
+  if (siteHeader) {
+    var setHeaderH = function () { root.style.setProperty('--header-h', siteHeader.offsetHeight + 'px'); };
+    setHeaderH();
+    if ('ResizeObserver' in window) new ResizeObserver(setHeaderH).observe(siteHeader);
+    else window.addEventListener('resize', setHeaderH);
+  }
+
   /* ---------- Scroll reveal (.cd-reveal → .is-in) ---------- */
   root.classList.add('cd-js');
   var reveals = document.querySelectorAll('.cd-reveal');
@@ -98,19 +107,11 @@
     });
   });
 
-  // トップ：最新 n 件をカードで / タイトル一覧で
+  // トップ：最新 n 件（PC はカード、スマホ・タブレットは文字中心の一覧。見た目は CSS で切り替える）
   document.querySelectorAll('[data-blog-cards]').forEach(function (box) {
-    var n = parseInt(box.getAttribute('data-blog-count'), 10) || 2;
+    var n = parseInt(box.getAttribute('data-blog-count'), 10) || 3;
     loadPosts(box.getAttribute('data-blog-cards')).then(function (posts) {
       box.innerHTML = posts.slice(0, n).map(function (p) { return postCard(p, 'h3'); }).join('');
-    }).catch(function () {});
-  });
-  document.querySelectorAll('[data-blog-titles]').forEach(function (ul) {
-    var n = parseInt(ul.getAttribute('data-blog-count'), 10) || 5;
-    loadPosts(ul.getAttribute('data-blog-titles')).then(function (posts) {
-      ul.innerHTML = posts.slice(0, n).map(function (p) {
-        return '<li><a href="' + esc(p.url) + '"><time datetime="' + esc(p.date) + '">' + fmtDate(p.date) + '</time><span>' + esc(p.title) + '</span></a></li>';
-      }).join('');
     }).catch(function () {});
   });
 
