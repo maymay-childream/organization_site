@@ -13,7 +13,7 @@ HTML は本文・見出しと、description・alt などの文章だけを直す
 フォルダを渡すと中の .html .md posts.json をすべて調べる。
 
 ルールの一覧と理由は references/rules.md。ルールを足す・変えるときはこのファイルの RULES と合わせて直す。
-標準ライブラリだけで動く（Windows・Mac・Linux 共通）。
+標準ライブラリだけで動く。
 """
 import argparse, os, re, sys
 
