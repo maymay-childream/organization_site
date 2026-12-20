@@ -434,9 +434,6 @@ body:has(.cd-pagehead) .cd-header{margin-bottom:calc(var(--header-h) * -1)}
 .pg-telcard{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:28px;margin-bottom:20px}
 .pg-telcard h3{margin:0 0 10px;font-size:1.15rem}
 .pg-telcard p{margin:6px 0 0;color:var(--ink-soft);font-size:.88rem}
-.pg-telcard .cd-cta__tel{font-size:1.9rem}
-.pg-telcard .pg-telcard__fax{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 1.2rem/1.3 var(--font-en);color:var(--pink-ink);letter-spacing:.04em}
-.pg-telcard__fax svg{width:20px;height:20px;flex:none}
 .pg-telcard--soft{background:var(--pink-50);box-shadow:none}
 .pg-telcard--soft h4{margin:0 0 10px;color:var(--pink-ink)}
 .pg-telcard--soft ul{margin:0;padding-left:1.2em;font-size:.9rem}
@@ -680,7 +677,6 @@ body.is-locked{overflow:hidden}
   .pg-h3{font-size:1.2rem}
   .cd-pagehead{padding:calc(var(--header-h) + 36px) 0 44px}
   .cd-pagehead__dot--a{width:140px;height:140px;right:-30px}
-  .pg-telcard .cd-cta__tel{font-size:1.6rem}
   .cd-table th{width:auto}
 }
 .cd-footer__links{display:contents}
