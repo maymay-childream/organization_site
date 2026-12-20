@@ -14,7 +14,7 @@ CLAUDE.mdはミニマムに記載し、新たな章は作成しないこと
 public/                 配信されるファイル一式（Workers の静的アセット）
   index.html            トップページ
   users/                ご利用をお考えの方へ
-  survey/               アンケート結果
+  survey/               公表資料（アンケート結果など）
   blog/                 お知らせ・ブログ（記事は blog/<yyyymmdd-0x>/index.html、一覧データは blog/posts.json）
   recruit/              採用情報（エントリーフォーム含む。職種ページは recruit/<slug>/index.html）
   about/                法人概要・アクセス
