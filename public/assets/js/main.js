@@ -117,6 +117,11 @@
 
   /* ---------- ブログ記事の写真：[data-lightbox] をクリックで拡大表示（←→・スワイプで前後、Esc・背景で閉じる） ---------- */
   var lbLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
+  // 写真に代替テキストがないリンクには、読み上げ用の名前を付ける
+  lbLinks.forEach(function (a, i) {
+    var img = a.querySelector('img');
+    if (!a.hasAttribute('aria-label') && !a.textContent.trim() && !(img && img.alt.trim())) a.setAttribute('aria-label', '写真' + (i + 1) + 'を拡大表示');
+  });
   if (lbLinks.length && window.HTMLDialogElement) {
     var icon = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     var lb = document.createElement('dialog');
