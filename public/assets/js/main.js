@@ -30,15 +30,22 @@
   var menu = document.getElementById('m-menu');
   var openers = document.querySelectorAll('[data-menu-open]');
   var lastFocus = null;
+  // 開いている間は、メニュー以外（裏のページ）を操作・読み上げの対象から外す
+  function setBehindInert(on) {
+    Array.prototype.forEach.call(menu.parentNode.children, function (el) {
+      if (el !== menu) el.toggleAttribute('inert', on);
+    });
+  }
   function setMenu(open) {
     if (!menu) return;
+    setBehindInert(open);
     menu.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     document.body.classList.toggle('is-locked', open);
     openers.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     if (open) {
       lastFocus = document.activeElement;
-      var close = menu.querySelector('[data-menu-close]');
+      var close = menu.querySelector('button[data-menu-close]');
       if (close) close.focus();
     } else if (lastFocus) {
       lastFocus.focus();
