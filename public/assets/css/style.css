@@ -330,7 +330,7 @@ a.cd-card:hover,.cd-card--hover:hover{transform:translateY(-4px);box-shadow:var(
 .cd-footer__inner{max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
 @media (max-width:760px){.cd-footer__inner{grid-template-columns:1fr}}
 .cd-footer__logo{height:44px;width:auto;margin-bottom:12px}
-.cd-footer h4{margin:0 0 8px;font-size:.95rem;color:var(--pink-ink)}
+.cd-footer h2{margin:0 0 8px;font-size:.95rem;color:var(--pink-ink)}
 .cd-footer ul{list-style:none;margin:0;padding:0}
 .cd-footer li{margin-bottom:4px}
 .cd-footer a{color:var(--ink);text-decoration:none;transition:color .3s ease}
@@ -381,14 +381,14 @@ a.cd-card:hover .pg-services__arrow{transform:translateX(4px)}
 .pg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
 .pg-steps li{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:24px 18px;text-align:center}
 .pg-steps b{display:inline-block;font:700 .75rem/1 var(--font-en);letter-spacing:.12em;color:var(--pink-ink);background:var(--pink-50);border-radius:var(--radius-pill);padding:6px 12px}
-.pg-steps h4{margin:12px 0 6px;font-size:1rem}
+.pg-steps h3{margin:12px 0 6px;font-size:1rem}
 .pg-steps p{margin:0;font-size:.82rem;color:var(--ink-soft);line-height:1.75}
 .pg-area{margin-top:32px;background:var(--pink-50);border-radius:var(--radius-lg);padding:20px 28px;display:flex;gap:20px;align-items:center}
-.pg-area h4{margin:0;color:var(--pink-ink);white-space:nowrap}
+.pg-area h3{margin:0;color:var(--pink-ink);white-space:nowrap}
 .pg-area p{margin:0}
 .pg-survey{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:start}
 .pg-side{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:20px}
-.pg-side h4{margin:0 0 8px;font-size:.85rem;color:var(--green-ink)}
+.pg-side h2{margin:0 0 8px;font-size:.85rem;color:var(--green-ink)}
 .pg-side ul{list-style:none;margin:0 0 18px;padding:0}
 .pg-side li{padding:6px 10px;border-radius:var(--radius-md);font-size:.9rem}
 .pg-side a{display:block;text-decoration:none}
