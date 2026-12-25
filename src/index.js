@@ -93,6 +93,7 @@ function versionAssets(response, version) {
   if (!version) return response;
   return new HTMLRewriter()
     .on("img[src]", addVersion("src", version))
+    .on("source[srcset]", addVersion("srcset", version))
     .on("link[href]", addVersion("href", version))
     .on("script[src]", addVersion("src", version))
     .transform(response);
